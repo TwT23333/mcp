@@ -1,0 +1,8 @@
+global:
+  language: java
+  project_path: /home/greplin-lucene-utils
+tools:
+  c: cyclonedx-conan .
+  go: cyclonedx-go -o sbom.json
+  java: mvn org.cyclonedx:cyclonedx-maven-plugin:makeAggregateBom
+  python: cyclonedx-py

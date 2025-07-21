@@ -31,6 +31,10 @@ from moatless_mcp.tools.vector_tools import (
     VectorIndexStatusTool,
     ClearVectorIndexTool
 )
+from moatless_mcp.tools.api_update_tools import (
+    DependencyUpgradeTool,
+    CheckDependenciesTool
+)
 
 logger = logging.getLogger(__name__)
 
@@ -69,6 +73,10 @@ class ToolRegistry:
             BuildVectorIndexTool(self.workspace),
             VectorIndexStatusTool(self.workspace),
             ClearVectorIndexTool(self.workspace),
+            
+            # API update tools
+            DependencyUpgradeTool(self.workspace),
+            CheckDependenciesTool(self.workspace),
         ]
         
         for tool in tools:

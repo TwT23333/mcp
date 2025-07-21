@@ -1,0 +1,13 @@
+tools:
+  python:
+    cyclonedx-py
+  java:
+    mvn org.cyclonedx:cyclonedx-maven-plugin:makeAggregateBom
+  go:
+    cyclonedx-go -o sbom.json
+  c:
+    cyclonedx-conan .
+
+global:
+  language: java
+  project_path: /your/path/here

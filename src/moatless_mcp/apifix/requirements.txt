@@ -1,0 +1,22 @@
+# 核心依赖
+pyautogen>=0.2.0
+openai>=1.0.0
+
+# 网络请求
+requests>=2.31.0
+
+# YAML配置文件处理
+PyYAML>=6.0
+
+# 版本比较
+packaging>=23.0
+
+# 数据可视化（可选）
+networkx>=3.0
+matplotlib>=3.7.0
+
+# 类型提示支持
+typing-extensions>=4.5.0
+
+# 路径处理
+pathlib2>=2.3.7; python_version < "3.4" 

@@ -1,0 +1,6 @@
+com/jdt/CompilerService.class
+com/jdt/CompileResult.class
+com/jdt/CompileRequest.class
+com/jdt/CompilerController.class
+com/jdt/ProjectCompiler.class
+com/jdt/Application.class

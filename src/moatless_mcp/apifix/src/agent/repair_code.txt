@@ -1,0 +1,104 @@
+30. ERROR in /home/apifix/agent/test/sourceCode/greplin-lucene-utils/src/main/java/com/greplin/lucene/filter/FilteredIndexReader.java (at line 166)
+	public IndexReader[] getSequentialSubReaders();
+	                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+This method requires a body instead of a semicolon
+修复方法：
+1. 在第166行添加abstract修饰符，使方法声明变为：public abstract IndexReader[] getSequentialSubReaders();
+------
+36. ERROR in /home/apifix/agent/test/sourceCode/greplin-lucene-utils/src/main/java/com/greplin/lucene/filter/FilteredSegmentReader.java (at line 209)
+	public TermPositions termPositions(final Term term) throws IOException {
+	                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Cannot override the final method from IndexReader
+修复方法：
+1. 删除第190-204行的FilteredTermPositions内部类
+2. 删除第209-214行的termPositions(final Term term)方法
+3. 删除第217-219行的termPositions()方法
+------
+42. ERROR in /home/apifix/agent/test/sourceCode/greplin-lucene-utils/src/main/java/com/greplin/lucene/filter/FilteredMultiReader.java (at line 109)
+	public TermPositions termPositions(final Term term) throws IOException {
+	                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Cannot override the final method from IndexReader
+修复方法：
+1. 删除第109至113行（包含）的方法：termPositions(final Term term)
+2. 删除第116至118行（包含）的方法：termPositions()
+------
+58. ERROR in /home/apifix/agent/test/sourceCode/greplin-lucene-utils/src/main/java/com/greplin/lucene/index/ForwardingIndexReader.java (at line 40)
+	public class ForwardingIndexReader extends IndexReader {
+	             ^^^^^^^^^^^^^^^^^^^^^
+The type ForwardingIndexReader must implement the inherited abstract method IndexReader.termPositions()
+修复方法：
+1. 在第181行（FieldInfos getFieldInfos()方法后）添加以下两个方法：
+    @Override
+    public TermPositions termPositions() throws IOException {
+        return this.delegate.termPositions();
+    }
+
+    @Override
+    public TermPositions termPositions(final Term term) throws IOException {
+        return this.delegate.termPositions(term);
+    }
+2. 修复第69行：将'@极Override'改为'@Override'
+------
+59. ERROR in /home/apifix/agent/test/sourceCode/greplin-lucene-utils/src/main/java/com/greplin/lucene/index/ForwardingIndexReader.java (at line 40)
+	public class ForwardingIndexReader extends IndexReader {
+	             ^^^^^^^^^^^^^^^^^^^^^
+The type ForwardingIndexReader must implement the inherited abstract method IndexReader.doDelete(int)
+修复方法：
+1. 在doSetNorm方法（第155行）后添加以下方法：
+    @Override
+    protected void doDelete(int docNum) throws IOException {
+        throw new NotImplementedException(
+            "Not implemented since it's protected in the base class.");
+    }
+
+    @Override
+    protected void doUndeleteAll() throws IOException {
+        throw new NotImplementedException(
+            "Not implemented since it's protected in the base class.");
+    }
+2. 修复第69行：将'@极Override'改为'@Override'
+------
+60. ERROR in /home/apifix/agent/test/sourceCode/greplin-lucene-utils/src/main/java/com/greplin/lucene/index/ForwardingIndexReader.java (at line 40)
+	public class ForwardingIndexReader extends IndexReader {
+	             ^^^^^^^^^^^^^^^^^^^^^
+The type ForwardingIndexReader must implement the inherited abstract method IndexReader.doUndeleteAll()
+修复方法：
+1. 修正第69行：将'@极Override'改为'@Override'
+2. 在doSetNorm方法（第155行）后添加以下方法：
+    @Override
+    protected void doUndeleteAll() throws IOException {
+        throw new NotImplementedException(
+            "Not implemented since it's protected in the base class.");
+    }
+
+    @Override
+    protected void doDelete(int docNum) throws IOException {
+        throw new NotImplementedException(
+            "Not implemented since it's protected in the base class.");
+    }
+------
+61. ERROR in /home/apifix/agent/test/sourceCode/greplin-lucene-utils/src/main/java/com/greplin/lucene/index/ForwardingIndexReader.java (at line 40)
+	public class ForwardingIndexReader extends IndexReader {
+	             ^^^^^^^^^^^^^^^^^^^^^
+The type ForwardingIndexReader must implement the inherited abstract method IndexReader.document(int, FieldSelector)
+修复方法：
+1. 修正第69行：将'@极Override'改为'@Override'
+2. 在getTermFreqVector方法后添加以下两个方法：
+    @Override
+    public Document document(int docID) throws IOException {
+        return this.delegate.document(docID);
+    }
+
+    @Override
+    public Document document(int docID, FieldSelector fieldSelector) throws IOException {
+        return this.delegate.document(docID, fieldSelector);
+    }
+3. 将添加的document方法插入到第一个getTermFreqVector方法和numDocs方法之间（即第107行和110行之间）
+------
+67. ERROR in /home/apifix/agent/test/sourceCode/greplin-lucene-utils/src/main/java/com/greplin/lucene/index/ForwardingIndexReader.java (at line 110)
+	@???Override
+	 ^^^
+Syntax error on tokens, delete these tokens
+修复方法：
+1. 将第69行的 '@极Override' 替换为 '@Override'
+------
