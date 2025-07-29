@@ -36,6 +36,8 @@ from moatless_mcp.tools.api_update_tools import (
     CheckDependenciesTool
 )
 
+from moatless_mcp.tools.project_understand import ProjectUnderstandTool
+
 logger = logging.getLogger(__name__)
 
 
@@ -73,10 +75,14 @@ class ToolRegistry:
             BuildVectorIndexTool(self.workspace),
             VectorIndexStatusTool(self.workspace),
             ClearVectorIndexTool(self.workspace),
+
             
             # API update tools
             DependencyUpgradeTool(self.workspace),
             CheckDependenciesTool(self.workspace),
+
+            # Project Understand tools
+            ProjectUnderstandTool(self.workspace),
         ]
         
         for tool in tools:
@@ -97,6 +103,7 @@ class ToolRegistry:
         """Get list of tool names"""
         return list(self.tools.keys())
     
+   
     async def execute_tool(self, name: str, arguments: Dict) -> ToolResult:
         """Execute a tool by name"""
         if name not in self.tools:
