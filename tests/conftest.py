@@ -7,8 +7,8 @@ import tempfile
 import shutil
 from pathlib import Path
 
-from moatless_mcp.utils.config import Config
-from moatless_mcp.adapters.workspace import WorkspaceAdapter
+from repair_mcp.utils.config import Config
+from repair_mcp.adapters.workspace import WorkspaceAdapter
 
 
 @pytest.fixture

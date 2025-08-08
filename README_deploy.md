@@ -87,7 +87,7 @@ Industrial_Software_MCP --workspace /path/to/your/target/project
 
 ### 步骤 1: 创建工具文件
 
-在`src/moatless_mcp/tools/`目录下创建一个新的Python文件，例如`my_new_tool.py`。
+在`src/repair_mcp/tools/`目录下创建一个新的Python文件，例如`my_new_tool.py`。
 
 ### 步骤 2: 实现工具类
 
@@ -97,7 +97,7 @@ Industrial_Software_MCP --workspace /path/to/your/target/project
 这是一个简单的示例，它会回应收到的消息。
 
 ```python
-# src/moatless_mcp/tools/my_new_tool.py
+# src/repair_mcp/tools/my_new_tool.py
 
 from typing import Any, Dict
 from .base import MCPTool, ToolResult
@@ -143,12 +143,12 @@ class EchoTool(MCPTool):
 
 要让服务器知道你的新工具，你必须在`ToolRegistry`中注册它。
 
-1.  打开 `src/moatless_mcp/tools/registry.py`。
+1.  打开 `src/repair_mcp/tools/registry.py`。
 2.  导入你的新工具类。
 3.  在`_register_default_tools`方法中，将你的工具实例化并添加到`tools`列表中。
 
 ```python
-# src/moatless_mcp/tools/registry.py
+# src/repair_mcp/tools/registry.py
 
 import logging
 from typing import Dict, List
@@ -156,9 +156,9 @@ from typing import Dict, List
 from mcp.types import Tool
 
 # ... 其他工具的导入 ...
-from moatless_mcp.tools.file_operations import ReadFileTool # (示例)
+from repair_mcp.tools.file_operations import ReadFileTool # (示例)
 # 1. 导入你的新工具
-from moatless_mcp.tools.my_new_tool import EchoTool
+from repair_mcp.tools.my_new_tool import EchoTool
 
 logger = logging.getLogger(__name__)
 

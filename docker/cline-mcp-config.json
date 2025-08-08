@@ -1,0 +1,88 @@
+{
+  "mcpServers": {
+    "repair-docker-local": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "url": "http://localhost:8000/sse",
+      "alwaysAllow": [
+        "build_vector_index",
+        "read_file",
+        "write_file",
+        "list_files",
+        "string_replace",
+        "grep",
+        "find_files",
+        "find_class",
+        "find_function",
+        "view_code",
+        "semantic_search",
+        "vector_index_status",
+        "clear_vector_index",
+        "run_tests",
+        "workspace_info",
+        "get_repo_understand"
+      ]
+    },
+    "repair-docker-remote": {
+      "autoApprove": [],
+      "disabled": true,
+      "timeout": 60,
+      "url": "http://your-server-ip:8000/sse",
+      "alwaysAllow": [
+        "build_vector_index",
+        "read_file",
+        "write_file",
+        "list_files",
+        "string_replace",
+        "grep",
+        "find_files",
+        "find_class",
+        "find_function",
+        "view_code",
+        "semantic_search",
+        "vector_index_status",
+        "clear_vector_index",
+        "run_tests",
+        "workspace_info",
+        "get_repo_understand"
+      ]
+    },
+    "repair-docker-multi-project1": {
+      "autoApprove": [],
+      "disabled": true,
+      "timeout": 60,
+      "url": "http://localhost:8001/sse",
+      "alwaysAllow": [
+        "read_file",
+        "write_file",
+        "list_files",
+        "string_replace",
+        "grep",
+        "find_files",
+        "find_class",
+        "find_function",
+        "view_code",
+        "workspace_info"
+      ]
+    },
+    "repair-docker-multi-project2": {
+      "autoApprove": [],
+      "disabled": true,
+      "timeout": 60,
+      "url": "http://localhost:8002/sse",
+      "alwaysAllow": [
+        "read_file",
+        "write_file",
+        "list_files",
+        "string_replace",
+        "grep",
+        "find_files",
+        "find_class",
+        "find_function",
+        "view_code",
+        "workspace_info"
+      ]
+    }
+  }
+}

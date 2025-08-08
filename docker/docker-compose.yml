@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  mcp-server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      # 挂载您的代码仓库到容器的工作区（只读）
+      - /path/to/your/code:/workspace:ro
+      # 持久化数据存储
+      - mcp-data:/app/data
+    environment:
+      - PYTHONPATH=/app/src
+      - MOATLESS_ALLOW_HIDDEN_FILES=true
+      - MOATLESS_ALLOW_VERSION_CONTROL=true
+      - MOATLESS_MAX_FILE_SIZE=20971520
+      # 如果需要语义搜索，添加 API 密钥
+      # - JINA_API_KEY=your_jina_api_key_here
+      - VECTOR_INDEX_PATH=/app/data/vector_index
+    restart: unless-stopped
+    networks:
+      - mcp-network
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 4G
+        reservations:
+          cpus: '0.5'
+          memory: 1G
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/sse"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  mcp-data:
+    driver: local
+
+networks:
+  mcp-network:
+    driver: bridge

@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "moatless-http": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "transportType": "http",
+      "baseUrl": "http://localhost:8000",
+      "headers": {
+        "User-Agent": "Cline-MCP-Client/1.0"
+      },
+      "alwaysAllow": [
+        "read_file",
+        "list_files", 
+        "workspace_info",
+        "grep"
+      ]
+    },
+    "moatless-http-remote": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 120,
+      "transportType": "http",
+      "baseUrl": "http://your-server.com:8000",
+      "headers": {
+        "Authorization": "Bearer your-token-here",
+        "User-Agent": "Cline-MCP-Client/1.0"
+      },
+      "alwaysAllow": []
+    }
+  }
+}

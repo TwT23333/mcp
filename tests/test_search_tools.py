@@ -4,7 +4,7 @@ Tests for search tools
 
 import pytest
 
-from moatless_mcp.tools.search_tools import (
+from repair_mcp.tools.search_tools import (
     GrepTool,
     FindFilesTool,
     WorkspaceInfoTool

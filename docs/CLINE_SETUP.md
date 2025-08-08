@@ -19,6 +19,9 @@ pip install -e .
 
 # 验证安装
 Industrial_Software_MCP --help
+
+# 验证 HTTP 服务器安装
+Industrial_Software_MCP_HTTP --help
 ```
 
 ### 步骤 1.5: 准备 OpenAI API 密钥（用于语义搜索）
@@ -31,7 +34,13 @@ Industrial_Software_MCP --help
 
 > **注意**: 如果没有 API 密钥，服务器将自动降级到关键词搜索模式。
 
-### 步骤 2: 配置 VS Code Settings
+### 步骤 2: 选择传输模式
+
+有两种传输模式可选：
+- **stdio 模式**（默认）：进程间通信，安全但限制单客户端
+- **HTTP/SSE 模式**（新增）：网络连接，支持多客户端和远程访问
+
+### 步骤 2A: 配置 stdio 模式（原有方式）
 
 #### 方法 A: 通过 Cline MCP 设置界面
 
@@ -72,6 +81,60 @@ Timeout: 60
         "YOUR_API_KEY_HERE"
       ],
       "transportType": "stdio",
+      "alwaysAllow": []
+    }
+  }
+}
+```
+
+### 步骤 2B: 配置 HTTP/SSE 模式（推荐新方式）
+
+#### 步骤 2B.1: 启动 HTTP 服务器
+
+首先启动 HTTP 服务器：
+
+```bash
+# 基础启动
+Industrial_Software_MCP_HTTP --workspace /path/to/your/project
+
+# 或使用 API 密钥启动
+Industrial_Software_MCP_HTTP --workspace . --jina-api-key "your-jina-key"
+
+# 自定义端口
+Industrial_Software_MCP_HTTP --workspace . --port 8080
+```
+
+#### 步骤 2B.2: 配置 Cline 连接 HTTP 服务器
+
+##### 方法 A: 通过 Cline MCP 设置界面
+
+1. 打开 VS Code
+2. 打开 Cline 扩展
+3. 在 Cline 界面中点击设置按钮 (齿轮图标)
+4. 选择 "MCP Servers"
+5. 点击 "Add Server" 添加新的 MCP 服务器
+6. 填写以下配置：
+
+```
+Server Name: moatless-http
+Transport Type: http
+Base URL: http://localhost:8000
+Timeout: 60
+```
+
+##### 方法 B: 直接编辑 MCP 设置文件
+
+编辑 `~/.vscode-server/data/User/globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json`：
+
+```json
+{
+  "mcpServers": {
+    "moatless-http": {
+      "autoApprove": [],
+      "disabled": false,
+      "timeout": 60,
+      "transportType": "http",
+      "baseUrl": "http://localhost:8000",
       "alwaysAllow": []
     }
   }

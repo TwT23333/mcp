@@ -5,7 +5,7 @@ Tests for file operation tools
 import pytest
 from pathlib import Path
 
-from moatless_mcp.tools.file_operations import (
+from repair_mcp.tools.file_operations import (
     ReadFileTool,
     WriteFileTool,
     ListFilesTool,

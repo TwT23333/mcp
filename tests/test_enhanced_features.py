@@ -12,10 +12,10 @@ from pathlib import Path
 # Add src to path for imports
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
-from moatless_mcp.adapters.workspace import WorkspaceAdapter
-from moatless_mcp.utils.config import Config
-from moatless_mcp.tools.semantic_search import EnhancedSemanticSearch
-from moatless_mcp.tools.advanced_tools import CodeIndexTool
+from repair_mcp.adapters.workspace import WorkspaceAdapter
+from repair_mcp.utils.config import Config
+from repair_mcp.tools.semantic_search import EnhancedSemanticSearch
+from repair_mcp.tools.advanced_tools import CodeIndexTool
 
 
 async def test_enhanced_semantic_search():
@@ -103,7 +103,7 @@ async def test_enhanced_semantic_search():
     
     # Import and test other tools
     try:
-        from moatless_mcp.tools.advanced_tools import FindClassTool, FindFunctionTool
+        from repair_mcp.tools.advanced_tools import FindClassTool, FindFunctionTool
         
         find_class_tool = FindClassTool(workspace)
         class_result = await find_class_tool.execute({

@@ -5,8 +5,8 @@ Tests for workspace adapter and file context
 import pytest
 from pathlib import Path
 
-from moatless_mcp.adapters.workspace import WorkspaceAdapter, FileContext
-from moatless_mcp.utils.config import Config
+from repair_mcp.adapters.workspace import WorkspaceAdapter, FileContext
+from repair_mcp.utils.config import Config
 
 
 class TestFileContext:

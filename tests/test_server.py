@@ -5,8 +5,8 @@ Tests for the MCP server
 import pytest
 from unittest.mock import AsyncMock, MagicMock
 
-from moatless_mcp.server import MoatlessMCPServer
-from moatless_mcp.utils.config import Config
+from repair_mcp.server import MoatlessMCPServer
+from repair_mcp.utils.config import Config
 
 
 class TestMoatlessMCPServer:
